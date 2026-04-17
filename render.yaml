@@ -1,0 +1,38 @@
+# Render Blueprint for Warehouse WMS
+services:
+  - type: web
+    name: warehouse-wms-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: MYSQL_HOST
+        fromDatabase:
+          name: warehouse-mysql
+          property: host
+      - key: MYSQL_PORT
+        fromDatabase:
+          name: warehouse-mysql
+          property: port
+      - key: MYSQL_DATABASE
+        value: warehouse_wms
+      - key: MYSQL_USER
+        fromDatabase:
+          name: warehouse-mysql
+          property: user
+      - key: MYSQL_PASSWORD
+        fromDatabase:
+          name: warehouse-mysql
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+    healthCheckPath: /api/dashboard/summary
+
+databases:
+  - name: warehouse-mysql
+    databaseName: warehouse_wms
+    plan: free
+    ipAllowList: []

@@ -1,0 +1,2 @@
+.section { margin-bottom: 32rpx; }
+.section-title { font-size: 30rpx; font-weight: 600; color: #2c3e50; display: block; margin-bottom: 16rpx; padding-left: 4rpx; }

@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="page-header flex-between">
+    <text class="page-title">盘点管理</text>
+    <view class="btn-primary btn-small" bindtap="goCheck" wx:if="{{canOperate}}">+ 盘点</view>
+  </view>
+
+  <view class="filter-bar card">
+    <picker bindchange="onStatusChange" value="{{statusIndex}}" range="{{statusOptions}}" range-key="label">
+      <view class="filter-item">状态: {{statusOptions[statusIndex].label}}</view>
+    </picker>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="id" class="list-item">
+    <view class="flex-between">
+      <text class="item-title">{{item.checkNo}}</text>
+      <text class="status-tag status-{{item.status === 'ADJUSTED' ? 'completed' : item.status === 'CONFIRMED' ? 'completed' : 'pending'}}">
+        {{item.status === 'ADJUSTED' ? '已调整' : item.status === 'CONFIRMED' ? '已确认' : '待处理'}}
+      </text>
+    </view>
+    <view class="item-desc" style="margin-top:12rpx;">商品ID: {{item.productId}} | 仓库ID: {{item.warehouseId}}</view>
+    <view class="flex-between" style="margin-top:12rpx;">
+      <text class="item-desc">系统: {{item.systemQty}} → 实盘: {{item.actualQty}}</text>
+      <text style="color: {{item.diffQty > 0 ? '#27ae60' : item.diffQty < 0 ? '#e74c3c' : '#333'}}; font-weight: 600;">
+        差异: {{item.diffQty > 0 ? '+' : ''}}{{item.diffQty}}
+      </text>
+    </view>
+    <view class="item-actions" wx:if="{{canOperate && item.status === 'PENDING'}}">
+      <view class="btn-outline btn-small" catchtap="confirmOnly" data-id="{{item.id}}" style="margin-right:16rpx;">仅确认</view>
+      <view class="btn-primary btn-small" catchtap="confirmAdjust" data-id="{{item.id}}">确认并调整库存</view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+    <text class="empty-text">暂无盘点记录</text>
+  </view>
+</view>

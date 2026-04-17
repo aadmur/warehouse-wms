@@ -1,0 +1,73 @@
+<view class="container">
+  <view class="page-header"><text class="page-title">数据管理</text></view>
+
+  <!-- 导出区域 -->
+  <view class="section">
+    <text class="section-title">数据导出</text>
+
+    <view class="card" bindtap="exportAction" data-type="products-excel">
+      <view class="flex-between">
+        <view>
+          <text class="item-title">商品列表 Excel</text>
+          <text class="item-desc" style="display:block;margin-top:4rpx;">导出所有商品信息为 .xlsx 文件</text>
+        </view>
+        <text style="color:#1a73e8;font-size:28rpx;">导出 ></text>
+      </view>
+    </view>
+
+    <view class="card" bindtap="exportAction" data-type="products-csv">
+      <view class="flex-between">
+        <view>
+          <text class="item-title">商品列表 CSV</text>
+          <text class="item-desc" style="display:block;margin-top:4rpx;">导出所有商品信息为 .csv 文件</text>
+        </view>
+        <text style="color:#1a73e8;font-size:28rpx;">导出 ></text>
+      </view>
+    </view>
+
+    <view class="card" bindtap="exportAction" data-type="inbound-excel">
+      <view class="flex-between">
+        <view>
+          <text class="item-title">入库记录 Excel</text>
+          <text class="item-desc" style="display:block;margin-top:4rpx;">导出所有入库单记录</text>
+        </view>
+        <text style="color:#1a73e8;font-size:28rpx;">导出 ></text>
+      </view>
+    </view>
+
+    <view class="card" bindtap="exportAction" data-type="stock-excel">
+      <view class="flex-between">
+        <view>
+          <text class="item-title">库存数据 Excel</text>
+          <text class="item-desc" style="display:block;margin-top:4rpx;">导出全部库存数据</text>
+        </view>
+        <text style="color:#1a73e8;font-size:28rpx;">导出 ></text>
+      </view>
+    </view>
+
+    <view class="card" bindtap="exportAction" data-type="stock-pdf">
+      <view class="flex-between">
+        <view>
+          <text class="item-title">库存报表 PDF</text>
+          <text class="item-desc" style="display:block;margin-top:4rpx;">生成库存报表 PDF 文档</text>
+        </view>
+        <text style="color:#e74c3c;font-size:28rpx;">导出 ></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导入区域 -->
+  <view class="section" wx:if="{{canOperate}}">
+    <text class="section-title">数据导入</text>
+
+    <view class="card" bindtap="importProducts">
+      <view class="flex-between">
+        <view>
+          <text class="item-title">导入商品 Excel</text>
+          <text class="item-desc" style="display:block;margin-top:4rpx;">从 Excel 文件批量导入商品</text>
+        </view>
+        <text style="color:#27ae60;font-size:28rpx;">导入 ></text>
+      </view>
+    </view>
+  </view>
+</view>

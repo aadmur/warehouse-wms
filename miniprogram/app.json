@@ -1,0 +1,61 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/index/index",
+    "pages/inbound/list/list",
+    "pages/inbound/add/add",
+    "pages/outbound/list/list",
+    "pages/outbound/add/add",
+    "pages/inventory/list/list",
+    "pages/inventory/check/check",
+    "pages/transfer/list/list",
+    "pages/transfer/add/add",
+    "pages/product/list/list",
+    "pages/product/add/add",
+    "pages/export/export",
+    "pages/user/user"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#1a73e8",
+    "navigationBarTitleText": "库管系统",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6fa"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1a73e8",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tab-home.png",
+        "selectedIconPath": "static/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/product/list/list",
+        "text": "商品",
+        "iconPath": "static/tab-product.png",
+        "selectedIconPath": "static/tab-product-active.png"
+      },
+      {
+        "pagePath": "pages/export/export",
+        "text": "数据",
+        "iconPath": "static/tab-data.png",
+        "selectedIconPath": "static/tab-data-active.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "static/tab-user.png",
+        "selectedIconPath": "static/tab-user-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

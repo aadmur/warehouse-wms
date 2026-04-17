@@ -1,0 +1,42 @@
+<view class="container">
+  <view class="page-header"><text class="page-title">新增商品</text></view>
+  <view class="card">
+    <view class="form-group">
+      <text class="form-label">商品编码 *</text>
+      <input class="form-input" placeholder="唯一编码" value="{{code}}" bindinput="onInput" data-field="code" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">商品名称 *</text>
+      <input class="form-input" placeholder="请输入名称" value="{{name}}" bindinput="onInput" data-field="name" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">分类</text>
+      <input class="form-input" placeholder="如: 办公用品" value="{{category}}" bindinput="onInput" data-field="category" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">品牌</text>
+      <input class="form-input" placeholder="选填" value="{{brand}}" bindinput="onInput" data-field="brand" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">规格型号</text>
+      <input class="form-input" placeholder="选填" value="{{spec}}" bindinput="onInput" data-field="spec" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">计量单位</text>
+      <input class="form-input" placeholder="默认: 个" value="{{unit}}" bindinput="onInput" data-field="unit" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">参考价格</text>
+      <input class="form-input" type="digit" placeholder="选填" value="{{price}}" bindinput="onInput" data-field="price" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">最低库存预警</text>
+      <input class="form-input" type="number" placeholder="默认: 0" value="{{minStock}}" bindinput="onInput" data-field="minStock" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">条形码</text>
+      <input class="form-input" placeholder="选填" value="{{barcode}}" bindinput="onInput" data-field="barcode" />
+    </view>
+    <button class="btn-primary" bindtap="handleSubmit" loading="{{loading}}" style="margin-top:16rpx;">保存商品</button>
+  </view>
+</view>

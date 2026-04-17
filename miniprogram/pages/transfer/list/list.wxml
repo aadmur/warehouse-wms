@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="page-header flex-between">
+    <text class="page-title">调拨管理</text>
+    <view class="btn-primary btn-small" bindtap="goAdd" wx:if="{{canOperate}}">+ 新建</view>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="id" class="list-item">
+    <view class="flex-between">
+      <text class="item-title">{{item.transferNo}}</text>
+      <text class="status-tag status-{{item.status === 'COMPLETED' ? 'completed' : item.status === 'CANCELLED' ? 'cancelled' : item.status === 'IN_TRANSIT' ? 'transit' : 'pending'}}">
+        {{item.status === 'COMPLETED' ? '已完成' : item.status === 'CANCELLED' ? '已取消' : item.status === 'IN_TRANSIT' ? '运输中' : '待处理'}}
+      </text>
+    </view>
+    <view class="item-desc" style="margin-top:12rpx;">商品ID: {{item.productId}} | 数量: {{item.quantity}}</view>
+    <view class="item-desc">仓库 {{item.fromWarehouseId}} → 仓库 {{item.toWarehouseId}}</view>
+    <view class="item-actions" wx:if="{{canOperate && (item.status === 'PENDING' || item.status === 'IN_TRANSIT')}}">
+      <view class="btn-primary btn-small" catchtap="confirmOrder" data-id="{{item.id}}" style="margin-right:16rpx;">确认完成</view>
+      <view class="btn-danger btn-small" catchtap="cancelOrder" data-id="{{item.id}}" wx:if="{{item.status === 'PENDING'}}" style="display:inline-block;">取消</view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+    <text class="empty-text">暂无调拨记录</text>
+  </view>
+</view>

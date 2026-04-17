@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="page-header"><text class="page-title">新建调拨单</text></view>
+  <view class="card">
+    <view class="form-group">
+      <text class="form-label">商品ID *</text>
+      <input class="form-input" type="number" placeholder="请输入商品ID" value="{{productId}}" bindinput="onInput" data-field="productId" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">调出仓库ID *</text>
+      <input class="form-input" type="number" placeholder="请输入调出仓库ID" value="{{fromWarehouseId}}" bindinput="onInput" data-field="fromWarehouseId" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">调入仓库ID *</text>
+      <input class="form-input" type="number" placeholder="请输入调入仓库ID" value="{{toWarehouseId}}" bindinput="onInput" data-field="toWarehouseId" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">调拨数量 *</text>
+      <input class="form-input" type="number" placeholder="请输入数量" value="{{quantity}}" bindinput="onInput" data-field="quantity" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">备注</text>
+      <textarea class="form-input" style="height:160rpx;padding-top:16rpx;" placeholder="选填" value="{{remark}}" bindinput="onInput" data-field="remark" />
+    </view>
+    <button class="btn-primary" bindtap="handleSubmit" loading="{{loading}}" style="margin-top:16rpx;">提交调拨单</button>
+  </view>
+</view>

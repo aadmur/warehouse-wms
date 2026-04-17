@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="page-header"><text class="page-title">库存盘点</text></view>
+  <view class="card">
+    <view class="form-group">
+      <text class="form-label">商品ID *</text>
+      <input class="form-input" type="number" placeholder="请输入商品ID" value="{{productId}}" bindinput="onInput" data-field="productId" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">仓库ID *</text>
+      <input class="form-input" type="number" placeholder="请输入仓库ID" value="{{warehouseId}}" bindinput="onInput" data-field="warehouseId" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">实际盘点数量 *</text>
+      <input class="form-input" type="number" placeholder="请输入实盘数量" value="{{actualQty}}" bindinput="onInput" data-field="actualQty" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">备注</text>
+      <textarea class="form-input" style="height:160rpx;padding-top:16rpx;" placeholder="选填" value="{{remark}}" bindinput="onInput" data-field="remark" />
+    </view>
+    <button class="btn-primary" bindtap="handleSubmit" loading="{{loading}}" style="margin-top:16rpx;">提交盘点</button>
+  </view>
+</view>

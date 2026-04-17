@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="page-header flex-between">
+    <text class="page-title">出库管理</text>
+    <view class="btn-primary btn-small" bindtap="goAdd" wx:if="{{canOperate}}">+ 新建</view>
+  </view>
+
+  <view class="filter-bar card">
+    <picker bindchange="onStatusChange" value="{{statusIndex}}" range="{{statusOptions}}" range-key="label">
+      <view class="filter-item">状态: {{statusOptions[statusIndex].label}}</view>
+    </picker>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="id" class="list-item">
+    <view class="flex-between">
+      <text class="item-title">{{item.orderNo}}</text>
+      <text class="status-tag status-{{item.status === 'COMPLETED' ? 'completed' : item.status === 'CANCELLED' ? 'cancelled' : 'pending'}}">
+        {{item.status === 'COMPLETED' ? '已完成' : item.status === 'CANCELLED' ? '已取消' : '待处理'}}
+      </text>
+    </view>
+    <view class="item-desc" style="margin-top: 12rpx;">
+      商品ID: {{item.productId}} | 仓库ID: {{item.warehouseId}}
+    </view>
+    <view class="flex-between" style="margin-top: 12rpx;">
+      <text class="item-desc">数量: <text class="item-value" style="font-size:28rpx;">{{item.quantity}}</text></text>
+      <text class="item-desc">{{item.receiver || ''}} {{item.department || ''}}</text>
+    </view>
+    <view class="item-actions" wx:if="{{canOperate && item.status === 'PENDING'}}">
+      <view class="btn-primary btn-small" catchtap="confirmOrder" data-id="{{item.id}}" style="margin-right:16rpx;">确认出库</view>
+      <view class="btn-danger btn-small" catchtap="cancelOrder" data-id="{{item.id}}" style="display:inline-block;">取消</view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+    <text class="empty-text">暂无出库记录</text>
+  </view>
+</view>

@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="page-header flex-between">
+    <text class="page-title">商品管理</text>
+    <view class="btn-primary btn-small" bindtap="goAdd" wx:if="{{canOperate}}">+ 新增</view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar card">
+    <input class="form-input" placeholder="搜索商品名称/编码/条形码" value="{{keyword}}" bindinput="onSearch" confirm-type="search" bindconfirm="doSearch" />
+  </view>
+
+  <view wx:for="{{list}}" wx:key="id" class="list-item" bindtap="goDetail" data-id="{{item.id}}">
+    <view class="flex-between">
+      <view>
+        <text class="item-title">{{item.name}}</text>
+        <text class="item-desc" style="margin-left:12rpx;">{{item.code}}</text>
+      </view>
+      <text class="item-desc">{{item.category || '未分类'}}</text>
+    </view>
+    <view class="flex-between" style="margin-top:12rpx;">
+      <text class="item-desc">{{item.spec || ''}} {{item.brand || ''}} | {{item.unit}}</text>
+      <text class="item-value">¥{{item.price || '0.00'}}</text>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+    <text class="empty-text">暂无商品数据</text>
+  </view>
+</view>
